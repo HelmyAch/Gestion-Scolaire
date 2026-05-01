@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.HomeController">
+
+    <top>
+        <VBox alignment="CENTER">
+            <children>
+                <Label text="Application de Gestion Scolaire"
+                       style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 24 0 8 0;"/>
+                <Label text="Sélectionnez un module à gérer"
+                       style="-fx-font-size: 14; -fx-text-fill: #7f8c8d; -fx-padding: 0 0 16 0;"/>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <GridPane hgap="16" vgap="16" alignment="CENTER">
+            <padding><Insets top="8" right="24" bottom="24" left="24"/></padding>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="60"/>
+                <RowConstraints minHeight="60"/>
+                <RowConstraints minHeight="60"/>
+            </rowConstraints>
+
+            <Button text="Gestion des Étudiants" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                    onAction="#goEtudiants" maxWidth="Infinity"
+                    style="-fx-background-color:#3498db; -fx-text-fill:white; -fx-font-size:16; -fx-font-weight:bold; -fx-padding:14;"/>
+            <Button text="Gestion des Enseignants" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                    onAction="#goEnseignants" maxWidth="Infinity"
+                    style="-fx-background-color:#e74c3c; -fx-text-fill:white; -fx-font-size:16; -fx-font-weight:bold; -fx-padding:14;"/>
+
+            <Button text="Gestion des Matières" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                    onAction="#goMatieres" maxWidth="Infinity"
+                    style="-fx-background-color:#27ae60; -fx-text-fill:white; -fx-font-size:16; -fx-font-weight:bold; -fx-padding:14;"/>
+            <Button text="Gestion des Groupes" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                    onAction="#goGroupes" maxWidth="Infinity"
+                    style="-fx-background-color:#f39c12; -fx-text-fill:white; -fx-font-size:16; -fx-font-weight:bold; -fx-padding:14;"/>
+
+            <Button text="Gestion des Emplois du Temps" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                    onAction="#goEmploiTemps" maxWidth="Infinity"
+                    style="-fx-background-color:#8e44ad; -fx-text-fill:white; -fx-font-size:16; -fx-font-weight:bold; -fx-padding:14;"
+                    GridPane.columnSpan="2"/>
+        </GridPane>
+    </center>
+</BorderPane>

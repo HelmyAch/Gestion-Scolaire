@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.EnseignantController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="← Retour au menu" onAction="#handleRetour"/>
+        <Label text="Gestion des Enseignants"
+               style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    </HBox>
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="75"/>
+        </columnConstraints>
+
+        <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtId" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Nom:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNom" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Prénom:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrenom" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Spécialité:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSpecialite" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Email:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Téléphone:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelephone" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Ajouter"    onAction="#handleAjouter"/>
+        <Button text="Modifier"   onAction="#handleModifier"/>
+        <Button text="Supprimer"  onAction="#handleSupprimer"/>
+        <Button text="Actualiser" onAction="#handleActualiser"/>
+        <Button text="Vider"      onAction="#handleVider"/>
+    </HBox>
+
+    <TableView fx:id="tableEnseignants" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"          text="ID"/>
+            <TableColumn fx:id="colNom"         text="Nom"/>
+            <TableColumn fx:id="colPrenom"      text="Prénom"/>
+            <TableColumn fx:id="colSpecialite"  text="Spécialité"/>
+            <TableColumn fx:id="colEmail"       text="Email"/>
+            <TableColumn fx:id="colTelephone"   text="Téléphone"/>
+        </columns>
+    </TableView>
+</VBox>
